@@ -1,4 +1,7 @@
-# VS Code configuration
+# Generated benchmark results
+results/
+
+# VS Code settings
 .vscode/
 
 # Byte-compiled / optimized / DLL files

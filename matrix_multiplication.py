@@ -88,6 +88,11 @@ if rank == 0:
 # ==================================================
 
 if rank == 0:
+
+    # Warm-up computation
+    np.dot(A, B)
+
+    # Measure serial execution time
     serial_start = MPI.Wtime()
 
     serial_C = np.dot(A, B)
@@ -98,6 +103,14 @@ if rank == 0:
 # ==================================================
 # 6. Parallel matrix multiplication
 # ==================================================
+
+# Warm-up parallel computation
+comm.Scatter(A, local_A, root=0)
+comm.Bcast(B, root=0)
+
+local_C = np.dot(local_A, B)
+
+comm.Gather(local_C, C, root=0)
 
 # Synchronize all processes before timing
 comm.Barrier()
@@ -123,7 +136,7 @@ parallel_end = MPI.Wtime()
 
 local_elapsed = parallel_end - parallel_start
 
-# Use the maximum execution time across all processes
+# Use maximum execution time
 parallel_time = comm.reduce(
     local_elapsed,
     op=MPI.MAX,
