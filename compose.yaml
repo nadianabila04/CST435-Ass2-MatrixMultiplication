@@ -1,0 +1,34 @@
+services:
+
+  mpi-master:
+    image: cst435-mpi:1.0
+    build: .
+    container_name: mpi-master
+    hostname: mpi-master
+    networks:
+      - mpi-network
+
+  mpi-worker1:
+    image: cst435-mpi:1.0
+    container_name: mpi-worker1
+    hostname: mpi-worker1
+    networks:
+      - mpi-network
+
+  mpi-worker2:
+    image: cst435-mpi:1.0
+    container_name: mpi-worker2
+    hostname: mpi-worker2
+    networks:
+      - mpi-network
+
+  mpi-worker3:
+    image: cst435-mpi:1.0
+    container_name: mpi-worker3
+    hostname: mpi-worker3
+    networks:
+      - mpi-network
+
+networks:
+  mpi-network:
+    driver: bridge
