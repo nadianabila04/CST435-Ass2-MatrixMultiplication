@@ -1,0 +1,9 @@
+services:
+  mpi-node:
+    image: cst435-mpi:cloud
+    build: .
+    container_name: ${NODE_NAME:-mpi-master}
+    hostname: ${NODE_NAME:-mpi-master}
+    network_mode: host
+    environment:
+      SSH_PORT: "2222"
